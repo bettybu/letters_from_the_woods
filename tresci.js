@@ -33,8 +33,6 @@ const TRESCI = [
 
   { typ: "cytat", tekst: "Life is not easy for any of us. But what of that? We must have perseverance and above all confidence in ourselves.", autor: "Marie Skłodowska-Curie" },
 
-  { typ: "cytat", tekst: "There is no such thing as bad weather, only bad clothes.", autor: "Scandinavian proverb" },
-
   { typ: "cytat", tekst: "All my life through, the new sights of Nature made me rejoice like a child.", autor: "Marie Skłodowska-Curie" },
 
   { typ: "cytat", tekst: "All things are so very uncertain, and that's exactly what makes me feel reassured.", autor: "Too-ticky, Tove Jansson" },
@@ -43,7 +41,13 @@ const TRESCI = [
 
   { typ: "cytat", tekst: "I was taught that the way of progress is neither swift nor easy.", autor: "Marie Skłodowska-Curie" },
 
-  { typ: "cytat", tekst: "One never notices what has been done; one can only see what remains to be done.", autor: "Marie Skłodowska-Curie" },
 
+  { typ: "cytat", tekst: "A scientist in his laboratory is not only a technician: he is also a child placed before natural phenomena which impress him like a fairy tale.", autor: "Marie Skłodowska-Curie" },
+
+  { typ: "cytat", tekst: "The miracle is not to walk on water. The miracle is to walk on the green earth in the present moment.", autor: "Thich Nhat Hanh" },
+
+  { typ: "cytat", tekst: "I need to write down my observations. Even the tiniest ones; they're the most important.", autor: "Tove Jansson" },
+
+  { typ: "cytat", tekst: "How we spend our days is, of course, how we spend our lives.", autor: "Annie Dillard" },
 
 ];
