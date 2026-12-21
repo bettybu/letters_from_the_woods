@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>letters from the woods</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Nunito+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --krem: #F6F0E4;
+    --bez: #E3D5BF;
+    --szalwia: #A8B89A;
+    --szalwia-ciemna: #7E9471;
+    --czekolada: #5E4632;
+    --czekolada-ciemna: #3E2E20;
+    --zloto: #C9A24B;
+    --roz: #E3B7B0;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--krem);
+    color: var(--czekolada-ciemna);
+    font-family: "Nunito Sans", sans-serif;
+  }
+
+  header {
+    text-align: center;
+    padding: 64px 20px 40px;
+  }
+  header h1 {
+    font-family: "Cormorant Garamond", serif;
+    font-weight: 400;
+    font-style: italic;
+    font-size: clamp(2.4rem, 6vw, 4rem);
+    margin: 0;
+    color: var(--czekolada);
+  }
+  header .linia {
+    width: 60px;
+    height: 2px;
+    background: var(--zloto);
+    margin: 18px auto 0;
+  }
+
+  /* Siatka kafelków w stylu moodboardu */
+  .tablica {
+    column-width: 260px;
+    column-gap: 18px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px 80px;
+  }
+
+  .kafelek {
+    break-inside: avoid;
+    margin: 0 0 18px;
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  .cytat {
+    padding: 28px 24px;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 1.35rem;
+    line-height: 1.45;
+  }
+  .cytat p { margin: 0; }
+  .cytat .autor {
+    margin-top: 14px;
+    font-family: "Nunito Sans", sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    opacity: 0.85;
+  }
+
+  /* Kolory cytatów — zmieniają się po kolei */
+  .kolor-0 { background: var(--szalwia); color: var(--czekolada-ciemna); }
+  .kolor-1 { background: var(--bez); color: var(--czekolada); }
+  .kolor-2 { background: var(--szalwia-ciemna); color: var(--krem); }
+  .kolor-3 { background: var(--roz); color: #4A2A26; border: 1.5px solid var(--zloto); }
+  .kolor-4 { background: var(--czekolada); color: var(--krem); }
+
+  .zdjecie {
+    background: var(--bez);
+    cursor: zoom-in;
+  }
+  .zdjecie img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .zdjecie .podpis {
+    padding: 10px 14px;
+    font-size: 0.85rem;
+    color: var(--czekolada);
+  }
+
+  /* Gdy nie ma jeszcze treści */
+  .pusto {
+    text-align: center;
+    font-family: "Cormorant Garamond", serif;
+    font-style: italic;
+    font-size: 1.4rem;
+    color: var(--szalwia-ciemna);
+    padding: 40px 20px;
+  }
+
+  /* Powiększone zdjęcie po kliknięciu */
+  .powiekszenie {
+    position: fixed;
+    inset: 0;
+    background: rgba(62, 46, 32, 0.88);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    cursor: zoom-out;
+  }
+  .powiekszenie.widoczne { display: flex; }
+  .powiekszenie img {
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 10px;
+  }
+
+  footer {
+    text-align: center;
+    padding: 0 20px 40px;
+    font-size: 0.8rem;
+    color: var(--szalwia-ciemna);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>letters from the woods</h1>
+  <div class="linia"></div>
+</header>
+
+<main class="tablica" id="tablica"></main>
+
+<div class="powiekszenie" id="powiekszenie">
+  <img id="duze-zdjecie" alt="">
+</div>
+
+<footer>zbiór dobrych rzeczy</footer>
+
+<script src="tresci.js"></script>
+<script>
+  const tablica = document.getElementById("tablica");
+  const powiekszenie = document.getElementById("powiekszenie");
+  const duzeZdjecie = document.getElementById("duze-zdjecie");
+
+  if (!TRESCI.length) {
+    tablica.outerHTML = '<p class="pusto">tu wkrótce pojawią się dobre rzeczy</p>';
+  }
+
+  let licznikCytatow = 0;
+
+  TRESCI.forEach(function (rzecz) {
+    const kafelek = document.createElement("div");
+    kafelek.className = "kafelek";
+
+    if (rzecz.typ === "cytat") {
+      kafelek.classList.add("cytat", "kolor-" + (licznikCytatow % 5));
+      licznikCytatow++;
+
+      const tekst = document.createElement("p");
+      tekst.textContent = rzecz.tekst;
+      kafelek.appendChild(tekst);
+
+      if (rzecz.autor) {
+        const autor = document.createElement("p");
+        autor.className = "autor";
+        autor.textContent = "— " + rzecz.autor;
+        kafelek.appendChild(autor);
+      }
+    }
+
+    if (rzecz.typ === "zdjecie") {
+      kafelek.classList.add("zdjecie");
+
+      const img = document.createElement("img");
+      img.src = rzecz.plik;
+      img.alt = rzecz.podpis || "";
+      img.loading = "lazy";
+      kafelek.appendChild(img);
+
+      if (rzecz.podpis) {
+        const podpis = document.createElement("p");
+        podpis.className = "podpis";
+        podpis.textContent = rzecz.podpis;
+        kafelek.appendChild(podpis);
+      }
+
+      kafelek.addEventListener("click", function () {
+        duzeZdjecie.src = rzecz.plik;
+        duzeZdjecie.alt = rzecz.podpis || "";
+        powiekszenie.classList.add("widoczne");
+      });
+    }
+
+    tablica.appendChild(kafelek);
+  });
+
+  powiekszenie.addEventListener("click", function () {
+    powiekszenie.classList.remove("widoczne");
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") powiekszenie.classList.remove("widoczne");
+  });
+</script>
+</body>
+</html>
