@@ -1,0 +1,240 @@
+:root {
+  --krem: #F6F0E4;
+  --bez: #E3D5BF;
+  --szalwia: #A8B89A;
+  --szalwia-ciemna: #7E9471;
+  --czekolada: #5E4632;
+  --czekolada-ciemna: #3E2E20;
+  --zloto: #C9A24B;
+  --roz: #E3B7B0;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--krem);
+  color: var(--czekolada-ciemna);
+  font-family: "Nunito Sans", sans-serif;
+}
+
+header {
+  text-align: center;
+  padding: 64px 20px 40px;
+}
+header h1 {
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 400;
+  font-style: italic;
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  margin: 0;
+  color: var(--czekolada);
+}
+header .linia {
+  width: 60px;
+  height: 2px;
+  background: var(--zloto);
+  margin: 18px auto 0;
+}
+
+/* Siatka kafelków w stylu moodboardu */
+.tablica {
+  column-width: 260px;
+  column-gap: 18px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px 80px;
+}
+
+.kafelek {
+  break-inside: avoid;
+  margin: 0 0 18px;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.cytat {
+  padding: 28px 24px;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.35rem;
+  line-height: 1.45;
+}
+.cytat p { margin: 0; }
+.cytat .autor {
+  margin-top: 14px;
+  font-family: "Nunito Sans", sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  opacity: 0.85;
+}
+
+/* Kolory cytatów — zmieniają się po kolei */
+.kolor-0 { background: var(--szalwia); color: var(--czekolada-ciemna); }
+.kolor-1 { background: var(--bez); color: var(--czekolada); }
+.kolor-2 { background: var(--szalwia-ciemna); color: var(--krem); }
+.kolor-3 { background: var(--roz); color: #4A2A26; border: 1.5px solid var(--zloto); }
+.kolor-4 { background: var(--czekolada); color: var(--krem); }
+
+.zdjecie {
+  background: var(--bez);
+  cursor: zoom-in;
+}
+.zdjecie img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.zdjecie .podpis {
+  padding: 10px 14px;
+  font-size: 0.85rem;
+  color: var(--czekolada);
+}
+
+/* Gdy nie ma jeszcze treści */
+.pusto {
+  text-align: center;
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  font-size: 1.4rem;
+  color: var(--szalwia-ciemna);
+  padding: 40px 20px;
+}
+
+/* Powiększone zdjęcie po kliknięciu */
+.powiekszenie {
+  position: fixed;
+  inset: 0;
+  background: rgba(62, 46, 32, 0.88);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  cursor: zoom-out;
+}
+.powiekszenie.widoczne { display: flex; }
+.powiekszenie img {
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 10px;
+}
+
+footer {
+  text-align: center;
+  padding: 0 20px 40px;
+  font-size: 0.8rem;
+  color: var(--szalwia-ciemna);
+}
+
+/* ---------- Menu ---------- */
+header h1 a { color: inherit; text-decoration: none; }
+
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin-top: 22px;
+}
+nav a {
+  color: var(--czekolada);
+  text-decoration: none;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  padding-bottom: 3px;
+  border-bottom: 2px solid transparent;
+}
+nav a:hover { border-bottom-color: var(--szalwia); }
+nav a.aktywny { border-bottom-color: var(--zloto); }
+
+/* ---------- Blog ---------- */
+.blog {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 20px 80px;
+}
+.blog-opis {
+  text-align: center;
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  font-size: 1.3rem;
+  color: var(--szalwia-ciemna);
+  margin: 0 0 36px;
+}
+
+.wpis-na-liscie {
+  display: block;
+  background: var(--bez);
+  border-radius: 14px;
+  padding: 22px 26px;
+  margin-bottom: 16px;
+  color: var(--czekolada-ciemna);
+  text-decoration: none;
+  border-left: 0;
+  transition: background 0.2s;
+}
+.wpis-na-liscie:nth-child(3n+2) { background: var(--szalwia); }
+.wpis-na-liscie:nth-child(3n+3) { background: var(--roz); }
+.wpis-na-liscie:hover { background: #EADFCB; }
+.wpis-na-liscie h2 {
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 500;
+  font-size: 1.6rem;
+  margin: 0 0 6px;
+}
+.wpis-na-liscie .data,
+.wpis .data {
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  color: var(--czekolada);
+}
+.wpis-na-liscie p { margin: 10px 0 0; line-height: 1.6; }
+
+/* Pojedynczy wpis */
+.wpis {
+  background: #FBF7EF;
+  border-radius: 16px;
+  padding: 40px clamp(20px, 5vw, 56px);
+  line-height: 1.8;
+  font-size: 1.05rem;
+}
+.wpis h1, .wpis h2, .wpis h3 {
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 500;
+  color: var(--czekolada);
+  line-height: 1.25;
+}
+.wpis h1 { font-size: 2.4rem; margin: 0 0 8px; }
+.wpis h2 { font-size: 1.7rem; margin-top: 2em; }
+.wpis img { max-width: 100%; border-radius: 10px; }
+.wpis a { color: var(--szalwia-ciemna); }
+.wpis blockquote {
+  margin: 1.5em 0;
+  padding: 4px 0 4px 20px;
+  border-left: 3px solid var(--zloto);
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.3rem;
+  font-style: italic;
+  color: var(--czekolada);
+}
+.wpis hr { border: 0; height: 2px; width: 60px; background: var(--zloto); margin: 2em auto; }
+.wstecz {
+  display: inline-block;
+  margin-bottom: 18px;
+  color: var(--czekolada);
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+.wstecz:hover { color: var(--szalwia-ciemna); }
+
+/* ---------- Krówka obok tytułu ---------- */
+.tytul {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(10px, 2vw, 20px);
+  color: inherit;
+  text-decoration: none;
+}
+.krowka {
+  width: clamp(64px, 11vw, 110px);
+  height: auto;
+}
